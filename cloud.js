@@ -98,12 +98,18 @@ async function addCloudEntry(entry) {
   };
   // Insert without .select(): INSERT can succeed even if the public SELECT policy
   // is not configured yet. The page refreshes the list separately after posting.
-  const { error } = await supabase.from("entries").insert(rowToSave);
-  if (error) throw error;
-  return {
-    id: `local-${Date.now()}`, ...rowToSave, created_at: new Date().toISOString(),
+ const { data, error } = await supabase
+    .from("entries")
+    .insert(rowToSave)
+    .select()
+    .single();
+
+if (error) throw error;
+
+return {
+    ...data,
     _photoUploadWarning: photoUploadWarning
-  };
+};
 }
 
 async function deleteCloudEntry(entryId) {
