@@ -417,7 +417,7 @@ console.log("ARTIST INPUT:", $("songArtist").value);
   const song = {
     id,
     title,
-   artist: $("songArtist").value.trim() || "Unknown Artist",
+   artist: $("songArtist").value.trim() || "OPM",
     album: "",
     time: "",
     color: "#7b5ea7",
@@ -526,7 +526,7 @@ async function loadCloudSongs() {
       SONGS.push({
         id: String(row.id),
         title: row.title || "Untitled",
-       artist: row.artist || "Unknown Artist",
+       artist: row.artist || "OPM",
         album: "",
         time: "",
         color: "#7b5ea7",
