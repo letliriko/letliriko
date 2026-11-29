@@ -499,6 +499,8 @@ $("photo").addEventListener("change", e => {
 window.addEventListener("load", loadCloudEntries);
 window.addEventListener("letliriko-cloud-ready", loadCloudEntries);
 
+
+// Load shared songs from Supabase.
 async function loadCloudSongs() {
   if (
     !window.LetLirikoCloud ||
@@ -508,32 +510,14 @@ async function loadCloudSongs() {
   try {
     const rows = await window.LetLirikoCloud.getCloudSongs();
 
-    // Keep original songs and remove previously loaded custom songs.
-    SONGS = SONGS.filter(song => !song.custom);
-
-    // Restore custom songs from Supabase.
-    (rows || []).forEach(row => {
-      const spotifyId = String(row.id || "").replace(/^c/, "");
-
-      if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return;
-
-      async function loadCloudSongs() {
-  if (
-    !window.LetLirikoCloud ||
-    typeof window.LetLirikoCloud.getCloudSongs !== "function"
-  ) return;
-
-  try {
-    const rows = await window.LetLirikoCloud.getCloudSongs();
-
-    // Remove old custom songs without reassigning SONGS.
+    // Remove previously loaded custom songs.
     for (let i = SONGS.length - 1; i >= 0; i--) {
       if (SONGS[i].custom) {
         SONGS.splice(i, 1);
       }
     }
 
-    // Load the latest songs from Supabase.
+    // Restore songs from Supabase.
     (rows || []).forEach(row => {
       const spotifyId = String(row.id || "").replace(/^c/, "");
 
@@ -547,7 +531,7 @@ async function loadCloudSongs() {
         time: "",
         color: "#7b5ea7",
         emoji: "🎵",
-        spotifyId,
+        spotifyId: spotifyId,
         spotify: "https://open.spotify.com/track/" + spotifyId,
         cover: row.cover || "",
         custom: true
@@ -560,9 +544,14 @@ async function loadCloudSongs() {
     console.error("Could not load shared songs:", error);
   }
 }
-window.addEventListener("load", loadCloudSongs);
-      window.addEventListener("letliriko-cloud-ready", loadCloudSongs);
 
+
+// Load songs when the page and Supabase are ready.
+window.addEventListener("load", loadCloudSongs);
+window.addEventListener("letliriko-cloud-ready", loadCloudSongs);
+
+
+// Update page when authentication changes.
 window.addEventListener("letliriko-auth-change", event => {
   currentUser = event.detail.user;
   renderPreview();
