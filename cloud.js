@@ -140,7 +140,7 @@ async function addCloudSong(song) {
   const { data, error } = await supabase.from("songs").insert({
     id: String(song.id),
     title: song.title,
-    artist: song.artist || "",
+    artist: song.artist,
     cover: song.cover || ""
   }).select().single();
 
