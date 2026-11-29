@@ -89,7 +89,14 @@ function bgStyle(e, song) {
 
 // ---------- 1. PREVIEW ----------
 function renderPreview() {
-  $("slides").innerHTML = DB.all().filter(e => findSong(e.songId)).map(e => {
+  const slides = $("slides");
+
+  if (!slides) {
+    console.warn("Slides container not found on this page.");
+    return;
+  }
+
+  slides.innerHTML = DB.all().filter(e => findSong(e.songId)).map(e => {
     const song = findSong(e.songId);
     const date = formatEntryDate(e.created_at);
     return `<article class="slide" tabindex="0" role="button" aria-label="Read entry by ${esc(e.from)}"
