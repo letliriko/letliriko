@@ -377,18 +377,22 @@ async function addSong(ev) {
 
   const id = "c" + m[1];
 
-  if (findSong(id) || SONGS.some(x => x.spotifyId === m[1])) {
+const alreadyExists = SONGS.some(song =>
+    String(song.id) === String(id) ||
+    String(song.spotifyId) === String(m[1])
+);
+
+if (alreadyExists) {
     $("songMsg").textContent = "Nasa list na 'yan!";
     return;
-  }
-
+}
   let title = $("songTitle").value.trim();
-  let cover = "";
+let cover = "";
 
-  try {
+try {
     const r = await fetch(
-      "https://open.spotify.com/oembed?url=" +
-      encodeURIComponent("https://open.spotify.com/track/" + m[1])
+        "https://open.spotify.com/oembed?url=" +
+        encodeURIComponent("https://open.spotify.com/track/" + m[1])
     );
 
     const j = await r.json();
