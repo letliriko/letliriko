@@ -504,17 +504,13 @@ async function loadCloudSongs() {
   try {
     const rows = await window.LetLirikoCloud.getCloudSongs();
 
+    // Remove previously loaded custom songs before refreshing.
+    SONGS = SONGS.filter(song => !song.custom);
+
     (rows || []).forEach(row => {
       const spotifyId = String(row.id || "").replace(/^c/, "");
 
       if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return;
-
-      if (
-  SONGS.some(song =>
-    String(song.id || "").replace(/^c/, "") === spotifyId ||
-    String(song.spotifyId || "") === spotifyId
-  )
-) return;
 
       SONGS.push({
         id: String(row.id),
@@ -526,7 +522,7 @@ async function loadCloudSongs() {
         emoji: "🎵",
         spotifyId,
         spotify: "https://open.spotify.com/track/" + spotifyId,
-       cover: row.cover || "",
+        cover: row.cover || "",
         custom: true
       });
     });
@@ -537,7 +533,6 @@ async function loadCloudSongs() {
     console.error("Could not load shared songs:", error);
   }
 }
-
 window.addEventListener("load", loadCloudSongs);
 
 window.addEventListener("letliriko-auth-change", event => {
