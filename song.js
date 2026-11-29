@@ -508,9 +508,10 @@ async function loadCloudSongs() {
   try {
     const rows = await window.LetLirikoCloud.getCloudSongs();
 
-    // Remove previously loaded custom songs before refreshing.
+    // Keep original songs and remove previously loaded custom songs.
     SONGS = SONGS.filter(song => !song.custom);
 
+    // Restore custom songs from Supabase.
     (rows || []).forEach(row => {
       const spotifyId = String(row.id || "").replace(/^c/, "");
 
