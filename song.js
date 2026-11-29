@@ -517,6 +517,28 @@ async function loadCloudSongs() {
 
       if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return;
 
+      async function loadCloudSongs() {
+  if (
+    !window.LetLirikoCloud ||
+    typeof window.LetLirikoCloud.getCloudSongs !== "function"
+  ) return;
+
+  try {
+    const rows = await window.LetLirikoCloud.getCloudSongs();
+
+    // Remove old custom songs without reassigning SONGS.
+    for (let i = SONGS.length - 1; i >= 0; i--) {
+      if (SONGS[i].custom) {
+        SONGS.splice(i, 1);
+      }
+    }
+
+    // Load the latest songs from Supabase.
+    (rows || []).forEach(row => {
+      const spotifyId = String(row.id || "").replace(/^c/, "");
+
+      if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return;
+
       SONGS.push({
         id: String(row.id),
         title: row.title || "Untitled",
