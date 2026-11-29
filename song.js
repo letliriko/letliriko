@@ -399,10 +399,14 @@ try {
         encodeURIComponent("https://open.spotify.com/track/" + m[1])
     );
 
-    const j = await r.json();
+const j = await r.json();
 
-    title = title || j.title;
-    cover = j.thumbnail_url || "";
+title = title || j.title;
+cover = j.thumbnail_url || "";
+
+if (!cover) {
+  console.warn("Spotify album cover was not returned.");
+}
   } catch (err) {}
 
   if (!title) {
