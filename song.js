@@ -417,7 +417,7 @@ if (!cover) {
   const song = {
     id,
     title,
-    artist: $("songArtist").value.trim() || "OPM",
+   artist: $("songArtist").value.trim() || "Unknown Artist",
     album: "",
     time: "",
     color: "#7b5ea7",
@@ -526,7 +526,7 @@ async function loadCloudSongs() {
       SONGS.push({
         id: String(row.id),
         title: row.title || "Untitled",
-        artist: row.artist || "OPM",
+       artist: row.artist || "Unknown Artist",
         album: "",
         time: "",
         color: "#7b5ea7",
