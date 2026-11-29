@@ -375,16 +375,20 @@ async function addSong(ev) {
     return;
   }
 
-  const id = "c" + m[1];
+ const spotifyTrackId = m[1].trim();
+const id = "c" + spotifyTrackId;
 
-const alreadyExists = SONGS.some(song =>
-    String(song.id) === String(id) ||
-    String(song.spotifyId) === String(m[1])
-);
+const alreadyExists = SONGS.some(song => {
+  const existingSpotifyId = String(song.spotifyId || "").trim();
+  const existingId = String(song.id || "").replace(/^c/, "").trim();
+
+  return existingSpotifyId === spotifyTrackId ||
+         existingId === spotifyTrackId;
+});
 
 if (alreadyExists) {
-    $("songMsg").textContent = "Nasa list na 'yan!";
-    return;
+  $("songMsg").textContent = "Nasa list na 'yan!";
+  return;
 }
   let title = $("songTitle").value.trim();
 let cover = "";
@@ -506,10 +510,11 @@ async function loadCloudSongs() {
       if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return;
 
       if (
-        SONGS.some(song =>
-          song.id === row.id || song.spotifyId === spotifyId
-        )
-      ) return;
+  SONGS.some(song =>
+    String(song.id || "").replace(/^c/, "") === spotifyId ||
+    String(song.spotifyId || "") === spotifyId
+  )
+) return;
 
       SONGS.push({
         id: String(row.id),
@@ -521,7 +526,7 @@ async function loadCloudSongs() {
         emoji: "🎵",
         spotifyId,
         spotify: "https://open.spotify.com/track/" + spotifyId,
-        cover: "",
+       cover: row.cover || "",
         custom: true
       });
     });
