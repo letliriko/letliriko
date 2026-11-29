@@ -561,6 +561,7 @@ async function loadCloudSongs() {
   }
 }
 window.addEventListener("load", loadCloudSongs);
+      window.addEventListener("letliriko-cloud-ready", loadCloudSongs);
 
 window.addEventListener("letliriko-auth-change", event => {
   currentUser = event.detail.user;
