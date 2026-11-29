@@ -51,7 +51,9 @@ async function loadCloudEntries(quiet = false) {
       ...(rows || []).map(fromCloudEntry)
     );
 
+   if (document.getElementById("slides")) {
     renderPreview();
+}
     renderEntries();
     return true;
   } catch (error) {
