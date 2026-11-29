@@ -413,7 +413,7 @@ if (!cover) {
     $("songMsg").textContent = "Ilagay ang title ng kanta.";
     return;
   }
-
+console.log("ARTIST INPUT:", $("songArtist").value);
   const song = {
     id,
     title,
